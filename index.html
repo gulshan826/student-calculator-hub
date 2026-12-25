@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Calculator Hub - Free Online Student Calculators</title>
+
+<meta name="description" content="Free online student calculators. Calculate percentage, CBSE best 5 marks, attendance, CGPA, target marks and study time easily.">
+
+<meta name="keywords" content="student calculator, CBSE percentage calculator, best 5 calculator, attendance calculator, CGPA calculator, target marks calculator">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://gulshanofficial24-ship-it.github.io/student-calculator-hub/">
+
+<meta name="theme-color" content="#101827">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fc;
+    color: #172033;
+}
+
+header {
+    background: #101827;
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.search {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin: 15px 0 20px;
+    font-size: 16px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #0000000d;
+}
+
+.card h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.result {
+    margin-top: 15px;
+    padding: 13px;
+    background: #eff6ff;
+    border-radius: 8px;
+    color: #1d4ed8;
+    font-weight: bold;
+    display: none;
+    line-height: 1.7;
+}
+
+section.info {
+    background: white;
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 12px;
+    line-height: 1.8;
+}
+
+.info h2 {
+    margin-bottom: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #101827;
+    color: white;
+    margin-top: 30px;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎓 Student Calculator Hub</h1>
+    <p>Free Online Calculators for Every Student</p>
+</header>
+
+<div class="container">
+
+<input class="search" id="search"
+placeholder="🔍 Search calculator..."
+oninput="searchTools()">
+
+<div class="grid" id="tools">
+
+<!-- Percentage -->
+<div class="card">
+<h2>📊 Percentage Calculator</h2>
+<p>Calculate your exam percentage.</p>
+
+<input type="number" id="obtained" placeholder="Obtained Marks">
+<input type="number" id="total" placeholder="Total Marks">
+
+<button onclick="percentage()">Calculate</button>
+<div class="result" id="r1"></div>
+</div>
+
+<!-- Best 5 -->
+<div class="card">
+<h2>🏆 CBSE Best 5 Calculator</h2>
+<p>Enter marks of six subjects.</p>
+
+<div id="subjects"></div>
+
+<button onclick="bestFive()">Calculate Best 5</button>
+<div class="result" id="r2"></div>
+</div>
+
+<!-- Attendance -->
+<div class="card">
+<h2>📅 Attendance Calculator</h2>
+<p>Calculate your attendance percentage.</p>
+
+<input type="number" id="present" placeholder="Days Present">
+<input type="number" id="working" placeholder="Total Working Days">
+
+<button onclick="attendance()">Calculate</button>
+<div class="result" id="r3"></div>
+</div>
+
+<!-- CGPA -->
+<div class="card">
+<h2>🎯 CGPA Calculator</h2>
+<p>Convert CGPA into percentage.</p>
+
+<input type="number" id="cgpa" placeholder="Enter CGPA" step="0.01">
+
+<button onclick="calculateCGPA()">Calculate</button>
+<div class="result" id="r4"></div>
+</div>
+
+<!-- Target -->
+<div class="card">
+<h2>🚀 Target Marks Calculator</h2>
+<p>Calculate marks required for your target percentage.</p>
+
+<input type="number" id="targetTotal" placeholder="Total Marks">
+<input type="number" id="targetPercent" placeholder="Target Percentage">
+<input type="number" id="already" placeholder="Marks Already Obtained">
+
+<button onclick="targetMarks()">Calculate</button>
+<div class="result" id="r5"></div>
+</div>
+
+<!-- Study Time -->
+<div class="card">
+<h2>⏰ Study Time Calculator</h2>
+<p>Calculate your remaining study time.</p>
+
+<input type="number" id="studyTotal" placeholder="Total Study Hours">
+<input type="number" id="studyDone" placeholder="Hours Completed">
+
+<button onclick="studyTime()">Calculate</button>
+<div class="result" id="r6"></div>
+</div>
+
+</div>
+
+<section class="info">
+<h2>About Student Calculator Hub</h2>
+<p>
+Student Calculator Hub is a free online platform designed to help
+school and college students with everyday academic calculations.
+You can calculate percentages, attendance, CGPA, target marks
+and more without installing any application.
+</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>1. Is this website free?</h3>
+<p>Yes, all calculators are free to use.</p>
+
+<h3>2. Does this website work on mobile?</h3>
+<p>Yes, it supports mobile phones, tablets and computers.</p>
+
+<h3>3. Do I need to create an account?</h3>
+<p>No account or registration is required.</p>
+
+<h3>4. Are my marks saved?</h3>
+<p>No. Calculations happen in your browser.</p>
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 Student Calculator Hub | Made for Students</p>
+</footer>
+
+<script>
+
+// Create six subject inputs
+const subjects = document.getElementById("subjects");
+
+for(let i = 1; i <= 6; i++){
+    subjects.innerHTML +=
+    `<input type="number" class="subject"
+    placeholder="Subject ${i} Marks (out of 100)">`;
+}
+
+function show(id, message){
+    const box = document.getElementById(id);
+    box.style.display = "block";
+    box.innerHTML = message;
+}
+
+function percentage(){
+    let a = Number(document.getElementById("obtained").value);
+    let b = Number(document.getElementById("total").value);
+
+    if(!validMarks(a,b)) return show("r1","Please enter valid marks.");
+
+    show("r1","Percentage: "+(a/b*100).toFixed(2)+"%");
+}
+
+function bestFive(){
+    let values = [...document.querySelectorAll(".subject")]
+    .map(x => x.value.trim() === "" ? NaN : Number(x.value));
+
+    if(values.some(x => !Number.isFinite(x) || x < 0 || x > 100)){
+        return show("r2","Enter valid marks between 0 and 100 in all six subjects.");
+    }
+
+    values.sort((a,b)=>b-a);
+
+    let best = values.slice(0,5);
+    let sum = best.reduce((a,b)=>a+b,0);
+
+    show("r2",
+    "Best 5 Total: "+sum+"/500<br>"+
+    "Percentage: "+(sum/5).toFixed(2)+"%<br>"+
+    "Note: Actual subject eligibility and school/board rules may differ.");
+}
+
+function attendance(){
+    let p = Number(document.getElementById("present").value);
+    let w = Number(document.getElementById("working").value);
+
+    if(!Number.isInteger(p) || !Number.isInteger(w) || w<=0 || p<0 || p>w)
+    return show("r3","Please enter valid attendance days.");
+
+    show("r3","Attendance: "+(p/w*100).toFixed(2)+"%");
+}
+
+function calculateCGPA(){
+    let c = Number(document.getElementById("cgpa").value);
+
+    if(!Number.isFinite(c) || c<0 || c>10)
+    return show("r4","Enter CGPA between 0 and 10.");
+
+    show("r4","Approximate Percentage: "+(c*9.5).toFixed(2)+"%<br>Verify the applicable board or institution conversion rules.");
+}
+
+function targetMarks(){
+    let t = Number(document.getElementById("targetTotal").value);
+    let p = Number(document.getElementById("targetPercent").value);
+    let a = Number(document.getElementById("already").value);
+
+    if(!Number.isFinite(t) || !Number.isFinite(p) ||
+       !Number.isFinite(a) || t<=0 || p<0 || p>100 ||
+       a<0 || a>t)
+    return show("r5","Enter valid values.");
+
+    let required = Math.ceil(t*p/100)-a;
+
+    if(required<=0){
+        show("r5","Congratulations! Your target is already achieved.");
+    } else if(required>t-a){
+        show("r5","This target cannot be achieved with the remaining marks.");
+    } else {
+        show("r5","You need "+required+" more marks.");
+    }
+}
+
+function studyTime(){
+    let t = Number(document.getElementById("studyTotal").value);
+    let d = Number(document.getElementById("studyDone").value);
+
+    if(!Number.isFinite(t) || !Number.isFinite(d) || t<0 || d<0 || d>t)
+    return show("r6","Enter valid study hours.");
+
+    show("r6","Remaining Study Time: "+(t-d)+" hours");
+}
+
+function validMarks(a,b){
+    return Number.isFinite(a) && Number.isFinite(b) &&
+    b>0 && a>=0 && a<=b;
+}
+
+function searchTools(){
+    let query = document.getElementById("search").value.toLowerCase();
+
+    document.querySelectorAll(".card").forEach(card=>{
+        card.classList.toggle("hidden",
+        !card.innerText.toLowerCase().includes(query));
+    });
+}
+
+</script>
+
+</body>
+</html>
